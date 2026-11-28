@@ -36,8 +36,6 @@ class MainActivity : AppCompatActivity() {
 
         setOnClickListeners()
 
-        // Initial update views
-        updateToggle()
         updateBootToggle()
 
         if (!isPermissionGranted()) {
@@ -45,6 +43,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         handleIntents(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateToggle()
     }
 
     @RequiresApi(Build.VERSION_CODES.M)

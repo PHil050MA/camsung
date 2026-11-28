@@ -8,13 +8,13 @@ android {
     buildToolsVersion "35.0.0"
 
     defaultConfig {
-        applicationId "android.com.ericswpark.camsung"
+        applicationId "android.com.ericswpark.camsung.widget"
         minSdkVersion 22
         // Do NOT change this from 22 - or else you can't write to secure settings
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 22
-        versionCode 9
-        versionName "1.2.1"
+        versionCode 10
+        versionName "1.2.1-widget.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

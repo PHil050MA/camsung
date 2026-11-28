@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">캠성</string>
+    <string name="app_name">캠성 위젯</string>
 
     <string name="main_activity_mute_enabled">카메라 무음 활성화됨.</string>
     <string name="main_activity_mute_disabled">카메라 무음 비활성화됨.</string>
@@ -40,10 +40,9 @@
         이것은 원래 정상적인 작동으로, 경고를 무시하셔도 됩니다.
     </string>
 
-    <string name="shortcut_camera_mute_short">카메라 무음</string>
-    <string name="shortcut_camera_mute_long">카메라 무음을 활성화합니다</string>
-    <string name="shortcut_camera_unmute_short">카메라 무음 해제</string>
-    <string name="shortcut_camera_unmute_long">카메라 무음을 비활성화합니다</string>
+    <string name="shortcut_camera_mute_short">카메라 무음 켜기</string>
+    <string name="camera_mute_permission_required">캠성 위젯 앱을 열고 시스템 설정 변경을 허용해 주세요.</string>
+    <string name="camera_mute_apply_failed">카메라 무음 설정을 적용하지 못했습니다.</string>
 
     <string name="settings_activity_title">설정</string>
 

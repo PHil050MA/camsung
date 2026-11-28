@@ -14,7 +14,7 @@
 			<Str sr="arg4" ve="3"/>
 			<Str sr="arg5" ve="3"/>
 			<Str sr="arg6" ve="3"/>
-			<Str sr="arg7" ve="3">android.com.ericswpark.camsung</Str>
+			<Str sr="arg7" ve="3">android.com.ericswpark.camsung.widget</Str>
 			<Str sr="arg8" ve="3">android.com.ericswpark.camsung.Receiver</Str>
 			<Int sr="arg9" val="0"/>
 		</Action>

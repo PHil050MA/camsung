@@ -39,6 +39,25 @@
             android:exported="false"
             android:label="@string/settings_activity_title" />
 
+        <activity
+            android:name=".EnableCameraMuteActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <receiver
+            android:name=".CameraMuteWidget"
+            android:exported="false"
+            android:label="@string/shortcut_camera_mute_short">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/camera_mute_widget_info" />
+        </receiver>
+
         <receiver
             android:name=".Receiver"
             android:enabled="true"

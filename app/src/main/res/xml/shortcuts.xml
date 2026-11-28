@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="25">
     <shortcut
+        android:shortcutId="camera_mute"
         android:enabled="true"
-        android:icon="@drawable/baseline_volume_off_24">
+        android:icon="@drawable/baseline_volume_off_24"
+        android:shortcutShortLabel="@string/shortcut_camera_mute_short"
+        android:shortcutLongLabel="@string/shortcut_camera_mute_short">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="android.com.ericswpark.camsung"
-            android:targetClass="android.com.ericswpark.camsung.MainActivity"
-            android:data="app://mute" />
-    </shortcut>
-    <shortcut
-        android:enabled="true"
-        android:icon="@drawable/baseline_volume_up_24">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetPackage="android.com.ericswpark.camsung"
-            android:targetClass="android.com.ericswpark.camsung.MainActivity"
-            android:data="app://unmute" />
+            android:targetPackage="android.com.ericswpark.camsung.widget"
+            android:targetClass="android.com.ericswpark.camsung.EnableCameraMuteActivity" />
     </shortcut>
 </shortcuts>

@@ -1,71 +1,54 @@
-# camsung
+# 캠성 위젯
 
-[![IzzyOnDroid](https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/android.com.ericswpark.camsung)](https://apt.izzysoft.de/fdroid/index/apk/android.com.ericswpark.camsung)
+삼성 갤럭시 기본 카메라의 셔터음을 끄는 앱입니다. [원본 캠성](https://github.com/ericswpark/camsung)을 기반으로 홈 화면 위젯과 삼성 모드 및 루틴에서 쓸 수 있는 **카메라 무음 켜기** 동작을 추가했습니다.
 
-<div align="center">
+## 설치
 
-[한국어][korean-translation]
+[빌드 및 서명 안내](BUILD_WIDGET.md)에 따라 APK를 만들 수 있습니다. 이 버전은 원본 캠성과 별도로 설치됩니다.
 
-</div>
+- **Android 13 이하**에서는 APK 파일을 열어 설치합니다.
+- **Android 14 이상**에서는 개발자 옵션에서 USB 디버깅을 켜고, PC에서 ADB로 설치합니다. 캠성은 카메라 무음 설정을 변경하기 위해 대상 SDK 22를 사용합니다.
 
-Silence camera on Samsung phones
-
-[Download latest APK][release-latest-apk]
-
-[korean-translation]: README.ko.md
-[release-latest-apk]: https://github.com/ericswpark/camsung/releases/latest/download/app-release.apk
-
-## Screenshots
-
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Main window" width="300">
-
-## Installation
-
-If your phone is running Android 13 or below, just sideload the APK.
-
-If your phone is running Android 14 or above, you need to install the app via ADB as Google blocks installing apps that target SDK 22 and below. Enable Developer Mode and USB Debugging, then run:
-
-```
-adb install --bypass-low-target-sdk-block app-release.apk
+```sh
+adb install --bypass-low-target-sdk-block camsung-widget.apk
 ```
 
-Make sure to replace `app-release.apk` if you've renamed the file.
+APK 파일 이름이 다르면 명령의 파일 이름을 실제 이름으로 바꿔 주세요.
 
-## Usage
+## 사용법
 
-Install, open, and click on the switch to enable the mute function. Click on the lock icon to enable on boot.
+1. **캠성 위젯** 앱을 한 번 열고 **시스템 설정 변경** 권한을 허용합니다.
+2. 휴대폰의 소리 모드를 **진동** 또는 **무음**으로 설정합니다. 기본 카메라의 셔터음이 꺼지려면 이 조건이 필요합니다.
+3. 앱 화면의 스위치로 카메라 무음 설정을 켜거나 끌 수 있습니다. 잠금 아이콘을 누르면 재부팅할 때도 무음 설정을 적용합니다.
 
-Note that your phone needs to be on vibrate or mute for the camera shutter to be muted!
+### 삼성 모드 및 루틴에서 동작 바로 실행
 
-### Automate
+1. 삼성 **모드 및 루틴**에서 편집할 모드나 루틴을 엽니다.
+2. 동작 추가 화면에서 **앱을 열거나 앱 동작 바로 실행**을 선택합니다.
+3. **캠성 위젯 → 카메라 무음 켜기**를 선택합니다.
 
-You can automate muting and unmuting the camera with either Galaxy Routines or Tasker.
+**이 동작을 실행할 때마다 현재 설정과 관계없이 카메라 무음을 켭니다.** 이미 무음이 켜져 있으면 그대로 유지되므로, 같은 루틴을 연속 실행해도 무음이 해제되지 않습니다.
 
-I recommend using Tasker if possible, as Galaxy Routines will go through app shortcuts, which requires you to open the main activity and will induce a brief flash while the automation runs.
+### 홈 화면 위젯
 
-See the [tasker](./tasker/) subfolder. You can import the XML files by long-pressing the "Tasks" tab in Tasker.
+홈 화면의 빈 곳을 길게 누르고 **위젯 → 캠성 위젯 → 카메라 무음 켜기**를 추가합니다. 위젯도 누를 때마다 무음을 켜고, 이미 켜져 있으면 그대로 유지합니다.
 
-## Uninstall
+### Tasker 자동화
 
-Turn off the switch, then uninstall. If you uninstalled before turning off the switch, re-install
-the app, toggle the switch at least once until it is in the off position (so if it shows as off,
-then turn on and then turn off. If it shows as on, just turn it off), then uninstall.
+[tasker](tasker/) 폴더에는 무음 켜기와 무음 해제를 위한 각각의 작업이 있습니다. Tasker의 **Tasks** 탭을 길게 눌러 XML 파일을 가져올 수 있습니다.
 
-If you still get unexpected behavior after following the removal steps, try the following command on your computer while your phone is connected via USB and in ADB developer mode:
+## 제거
 
-```
+앱의 무음 스위치와 부팅 시 적용을 끈 뒤 앱을 삭제합니다. 스위치를 끄기 전에 삭제해 설정이 남아 있다면 앱을 다시 설치하고 무음 스위치를 켰다가 끈 뒤 제거할 수 있습니다.
+
+그래도 설정이 남아 있으면 USB 디버깅을 켜고 PC에서 아래 명령으로 캠성이 변경한 시스템 설정값을 삭제할 수 있습니다.
+
+```sh
 adb shell settings delete system csc_pref_camera_forced_shuttersound_key
 ```
 
-This deletes the prop set by camsung.
+## 호환성 및 라이선스
 
-## Warning
+이 앱은 삼성 기기의 시스템 설정을 변경합니다. 기종, 지역 또는 One UI 업데이트에 따라 무음 기능이 작동하지 않을 수 있습니다. 주변에 방해를 줄여야 하는 상황에서 사용해 주세요.
 
-Please do not use this app for malicious purposes. It's only made for situations where you don't
-want to disturb other people (such as in restaurants or in a library).
-
-This app directly modifies system settings. While it should be relatively safe things can still go
-wrong. I am not responsible for any problems that may arise from using this app.
-
-This app only works with recent Android versions paired with One UI releases. Future software
-updates may block the mechanism that this app uses.
+원본 코드와 수정 코드는 [GPL-3.0](LICENSE) 라이선스를 따릅니다.
